@@ -111,5 +111,3 @@ Al Brooks 的价格行为体系有一个基本前提：**能推动价格的只�
 - Citadel Securities 承接约 46% 散户订单（2020 年）：[Quartz](https://qz.com/1969196/citadel-securities-gets-almost-as-much-trading-volume-as-nasdaq/)
 - 做市商每年为订单流支付超过 49 亿美元（2025 年 5 月）：[Global Trading](https://www.globaltrading.net/payment-for-us-retail-flow-reaches-record-high-led-by-citadel-securities-imc/)
 - 开盘两小时占全天成交 25–30% 是按美股日内成交量 U 形分布做的假设，不是当天的实际数字。
-
-（2026 年 9 月 15 日第一次发布，10 月 18 日修改：改正了计算错误，补充了做市商和对交易 ES 的意义。）

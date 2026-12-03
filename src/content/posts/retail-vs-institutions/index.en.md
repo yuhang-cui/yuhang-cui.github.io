@@ -112,5 +112,3 @@ The feeling that "my stop always gets hunted" can be understood the same way. Pr
 - Citadel Securities handling about 46% of retail orders (2020): [Quartz](https://qz.com/1969196/citadel-securities-gets-almost-as-much-trading-volume-as-nasdaq/)
 - Market makers paying more than $4.9 billion a year for order flow (May 2025): [Global Trading](https://www.globaltrading.net/payment-for-us-retail-flow-reaches-record-high-led-by-citadel-securities-imc/)
 - The 25–30% share for the first two hours is an assumption based on the U-shaped intraday volume pattern in US stocks, not the actual figure for that day.
-
-(First published on September 15, 2026. Revised on October 18: fixed calculation errors and added the sections on market makers and what this means for trading ES.)

@@ -73,5 +73,3 @@ Louie's channel has more than a dozen playlists. This is the order I use: **top 
 The learning order in this post is based on "Trading Chat 14" (交易小酌14, 2024 edition) on Tefi's YouTube channel.
 
 Special thanks to everyone who shares their knowledge for free. It gave me the chance to learn, and to pass it on.
-
-(First published on September 12, 2026. Updated on October 18: changed Al Brooks and Louie into a side-by-side study, and added the order for Louie's playlists and links to each channel.)
