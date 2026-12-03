@@ -52,7 +52,7 @@ def hit(x, k):
 print(f"Sample {len(R)} days")
 for k in [0, 0.5, 0.8, 1, 2]:
     u, d = hit(up, k), hit(dn, k)
-    print(f"{k}×: above {100 * u.mean():.1f}%  below {100 * d.mean():.1f}%  either side {100 * (u | d).mean():.1f}%")
+    print(f"{k}×: above {100 * u.mean():.1f}%  below {100 * d.mean():.1f}%  at least one side {100 * (u | d).mean():.1f}%")
 
 # From which multiple does "reached below" overtake "reached above" (checked every 0.05×)
 cross = next(k / 20 for k in range(1, 41) if hit(dn, k / 20).mean() > hit(up, k / 20).mean())

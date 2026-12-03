@@ -423,7 +423,7 @@ export default {
     chartHint: "X axis: multiples of yesterday's range. 0× means breaking yesterday's high / low, 0.5× is half a range, 1× is a full range (the two dashed lines). Y axis: share of days that got there.",
     up: "Reached above",
     down: "Reached below",
-    either: "Either side",
+    either: "At least one side",
     tipHead: "{{k}}× yesterday's range",
     tipHead0: "Breaks yesterday's high / low",
     days: "{{n}} days",
