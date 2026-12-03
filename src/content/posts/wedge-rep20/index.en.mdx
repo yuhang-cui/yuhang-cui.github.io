@@ -235,7 +235,7 @@ Before every entry, ask three questions; one "no" and I don't take the trade.
 
 ### Hypothesis: only enter during a certain window
 
-Following the method Xiaolang posted, I wrote "entry time" as a rule that can be executed mechanically and re-ran it over the 19 trades. You can change the start and end times yourself.
+Following Xiaolangfa's method, I wrote "entry time" as a rule that can be executed mechanically and re-ran it over the 19 trades. You can change the start and end times yourself.
 
 <EntryWindowExplorer trades={trades} />
 
@@ -651,7 +651,7 @@ Split the 19 in-system trades by direction: 8 shorts, 11 longs. Below: how much 
 
 </div>
 
-<p class="table-note">Good follow-through = good trend bar, acceptable follow-through; poor follow-through = Doji, mild counter bar, strong counter bar. With poor follow-through, shorts still kept half; all 5 longs lost.</p>
+<p class="table-note">Good follow-through = good trend bar, acceptable follow-through; poor follow-through = Doji, mild counter bar, strong counter bar. With poor follow-through, shorts still won half; all 5 longs lost.</p>
 
 </div>
 <div class="tt-panel">
@@ -776,7 +776,7 @@ The spreadsheet records two kinds of context before entry: the big picture is th
 <MfeRowsChart
   groups={[
     { label: "Broad channel", ts: system.filter(t => locType(t) === "broad") },
-    { label: "Tight range (TTR)", tone: "grey", ts: system.filter(t => locType(t) === "ttr") },
+    { label: "Tight trading range (TTR)", tone: "grey", ts: system.filter(t => locType(t) === "ttr") },
     { label: "Tight channel / spike", tone: "warm", ts: system.filter(t => locType(t) === "tight") },
   ]}
   detail={t => `${t.setup} · ${t.loc}`}

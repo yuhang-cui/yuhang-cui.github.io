@@ -28,7 +28,7 @@ This post was first written for ES. Later I cleaned gold futures (GC) the same w
   1. **Days around a contract roll** (66 rolls): old and new contract prices don't line up, and on expiration Friday there's no RTH data at all;
   2. **Holidays and half days** (128 days, 5 of which overlap with a roll): the stock market is closed and only futures trade, or the market closes early at 13:00;
   3. **Days with bad data** (14 days): a big chunk missing from the feed, or an overnight session stretched over several nights by a holiday.
-- **Result**: **3,924** trading days left, losing only about 2% of full trading days. Every study on this site uses this data.
+- **Result**: **3,924** trading days left, losing only about 2% of full trading days. Every study from here on uses this data.
 
 </div>
 <div class="dt-panel">
@@ -166,7 +166,7 @@ I checked all of the roughly 5.7 million 1-minute bars:
 <text class="tl-row" x="0" y="117">Deleted</text>
 <rect class="tl-cut" x="166.4" y="102" width="416" height="22" rx="3"/>
 <text class="tl-cut-text" x="374.4" y="117" text-anchor="middle">Thu 16:15 → Mon 16:15</text>
-<text class="tl-row" x="0" y="157">Spliced ETH</text>
+<text class="tl-row" x="0" y="157">Spliced overnight</text>
 <rect class="tl-old" x="166.4" y="146" width="74.8" height="16" rx="3"/>
 <rect class="tl-new" x="486" y="146" width="67.2" height="16" rx="3"/>
 <line class="tl-link" x1="241.2" y1="154" x2="486" y2="154"/>
@@ -216,7 +216,7 @@ The other problem is the day before the roll. Rolling by volume sounds like it s
 <text class="tl-row" x="0" y="150">Deleted</text>
 <rect class="tl-cut" x="252" y="135" width="312" height="22" rx="3"/>
 <text class="tl-cut-text" x="408" y="150" text-anchor="middle">Day before 18:00 → roll day 17:00</text>
-<text class="tl-warn" x="408" y="182" text-anchor="middle">Old and new differ by $30–60 in recent years: a fake gap in the roll day's Asian session</text>
+<text class="tl-warn" x="408" y="182" text-anchor="middle">Old and new differ by $30–60 in the last three years: a fake gap in the roll day's Asian session</text>
 </svg>
 </div>
 <figcaption>Four trading days around a roll. Each cell is one 23-hour trading day (18:00 the day before to 17:00), drawn to scale. Hatched is the old contract with almost no trades.</figcaption>
@@ -361,7 +361,7 @@ Another 4 regular trading days are missing entirely (2012-09-12 and 2014-09-23 t
 
 ## How I use it
 
-Every study on this site is built on these two cleaned datasets, and I won't repeat the details in each post. The cleaning rules are in a script; when new data comes in, I just rerun it.
+Every study from here on is built on these two cleaned datasets, and I won't repeat the details in each post. The cleaning rules are in a script; when new data comes in, I just rerun it.
 
 ## How to reproduce it
 

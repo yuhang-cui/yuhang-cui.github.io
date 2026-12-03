@@ -21,7 +21,7 @@ import code from "./streaks.en.py?raw";
 
 After three up days in a row, a lot of people think "it's due for a pullback"; after three down days, "it's due for a bounce". Others think the opposite: up days lead to more up days.
 
-Using ES data from 2010 to 2026, I asked a purely statistical question: after N bull (bear) bars in a row, what are the odds the next bar closes up? No indicators, no context, just the color of the bars. I looked at both daily and weekly bars, and at two kinds of bars: RTH and full day (24-hour).
+Using ES data from 2010 to 2026, I asked a purely statistical question: after N bull (bear) bars in a row, what are the odds the next bar closes up? No indicators, no price location, just the color of the bars. I looked at both daily and weekly bars, and at two kinds of bars: RTH and full day (24-hour).
 
 <StreakExplorer />
 
@@ -32,7 +32,7 @@ RTH daily bars, 3,787 cases:
 - After any day, the next day closes up **55.0%** of the time. That's the "base rate": ES rose for most of these 16 years, so up days were already more common than down days.
 - After 1 up day it's 53.2%, after 2 up days 55.5%, 3 days 53.6%, 4 days 53.2%, 5 days 58.0%… all hovering around 55%.
 
-**Takeaway: on the daily chart, "it's already been up for a few days" tells you nothing about tomorrow.**
+**Takeaway: on the daily chart, "it's already been up for a few days" doesn't help you judge tomorrow.**
 
 ## After down streaks: a slightly better chance of a bounce, but not significant
 

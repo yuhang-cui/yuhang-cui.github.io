@@ -13,7 +13,9 @@ export async function buildRss(locale: Locale) {
   return rss({
     title: t.site.title,
     description: t.site.description,
-    site: config.site.url,
+    // 英文 RSS 的频道链接指向英文首页；文章链接是以 / 开头的完整路径，不受影响
+    site: locale === "en" ? new URL("en/", config.site.url).href : config.site.url,
+    customData: `<language>${locale === "en" ? "en" : "zh-CN"}</language>`,
     items: sortedPosts.map(({ data, id, filePath }) => ({
       link: getPostUrl(id, filePath, locale),
       title: data.title,

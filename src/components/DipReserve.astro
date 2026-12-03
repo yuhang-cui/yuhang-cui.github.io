@@ -105,7 +105,9 @@ const base = import.meta.env.BASE_URL;
   const short = (v: number) => (v >= 1e6 ? SYM + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + "M" : v >= 1e3 ? SYM + Math.round(v / 1e3) + "k" : SYM + Math.round(v));
   const pct = (v: number, dp = 1) => (v < 0 ? MINUS : "") + (Math.abs(v) * 100).toFixed(dp) + "%";
   const spct = (v: number, dp = 2) => (v > 0 ? "+" : v < 0 ? MINUS : "") + (Math.abs(v) * 100).toFixed(dp) + "%";
-  const ymParts = (ym: number) => ({ y: Math.floor(ym / 12), m: (ym % 12) + 1 });
+  // mon 是月份的写法（英文 "Feb"，中文 "2 月"），英文的日期模板用它，写成 "Feb 2025" 而不是 "2/2025"
+  let MON: string[] = [];
+  const ymParts = (ym: number) => ({ y: Math.floor(ym / 12), m: (ym % 12) + 1, mon: MON[ym % 12] ?? "" });
 
   function niceStep(raw: number) {
     const p = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / p;
@@ -243,7 +245,7 @@ const base = import.meta.env.BASE_URL;
         const x = X0(k), y = Y2(gap[k]), toLeft = x > M.l + iw / 2, P = ymParts(d.ym0 + a + k);
         const ty = above ? Math.max(top2 + 11, y - 3) : Math.min(top2 + h2 - 4, y + 13);
         return `<circle class="dr-mark" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2"/>` +
-          `<text class="dr-lab" x="${(x + (toLeft ? -8 : 8)).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${toLeft ? "end" : "start"}">${tplStr(tpl, { y: P.y, m: P.m, p: pct(Math.abs(gap[k])) })}</text>`;
+          `<text class="dr-lab" x="${(x + (toLeft ? -8 : 8)).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${toLeft ? "end" : "start"}">${tplStr(tpl, { ...P, p: pct(Math.abs(gap[k])) })}</text>`;
       };
       if (gap[kHi] > 0.0005) s1 += mark(kHi, t.lead, true);
       if (gap[kLo] < -0.0005) s1 += mark(kLo, t.lag, false);
@@ -440,6 +442,7 @@ const base = import.meta.env.BASE_URL;
     for (const root of roots) {
       root.dataset.ready = "1";
       const t = JSON.parse(root.querySelector(".dr-t")!.textContent || "{}") as Strings;
+      MON = t.months ?? [];
       const part = root.dataset.dr;
       if (part === "path") mountPath(root, D, t);
       else if (part === "roll") mountRoll(root, D, t);

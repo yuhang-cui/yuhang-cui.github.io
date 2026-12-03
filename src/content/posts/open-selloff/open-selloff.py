@@ -39,7 +39,7 @@ next_ok[:-1] = (inst[1:] == inst[:-1]) & (np.diff(days.values).astype("timedelta
 
 
 def climax(i):
-    """在第 i 天找开局连绵抛售：返回 (起点根, 终点根)，找不到返回 None。7 条规则见文章。"""
+    """在第 i 天找开局连绵抛售：返回 (起点根, 终点根)，找不到返回 None。6 条规则见文章。"""
     best = None
     for a in range(0, 10):                                       # 1. 从第 1–10 根之间开始
         for b in range(a + 5, 22):                               #    主要部分在第 20 根前走完（最晚到第 22 根）

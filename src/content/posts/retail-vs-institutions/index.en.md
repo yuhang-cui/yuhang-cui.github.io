@@ -64,7 +64,7 @@ Say an institution really could push the price 1% against retail, and every sing
 
 ### What would it cost?
 
-Moving the price isn't as simple as throwing money at it. Apple's order book is deep, with plenty of resting orders on both sides at all times. To push the price up 1%, you have to keep lifting the offers stacked above you, and every fill gets worse as you go. To move the price inside $5 billion of two-hour volume, the institution would need to trade hundreds of millions to billions of dollars itself.
+Moving the price isn't as simple as throwing money at it. Apple's order book is deep, with plenty of resting orders on both sides at all times. To push the price up 1%, you have to keep lifting the offers stacked above you, and every fill gets worse as you go. To move the price inside more than $5 billion of two-hour volume, the institution would need to trade hundreds of millions to billions of dollars itself.
 
 And once it's pushed the price up, it still has to get out, selling at worse and worse prices and paying the impact cost a second time. Along the way there are three more risks:
 
@@ -72,7 +72,7 @@ And once it's pushed the price up, it still has to get out, selling at worse and
 - **The price comes back**: as soon as it stops buying, price can drift right back, and all the impact cost is wasted;
 - **Regulatory risk**: in the US, market manipulation is a serious crime.
 
-On one side, a gain of maybe ten-odd million dollars. On the other, the cost and risk of pushing price back and forth in a multi-billion-dollar market. **The math doesn't work.** An institution's real opponents are other institutions. Retail is too small to be worth targeting.
+On one side, a gain of at most ten-odd million dollars. On the other, the cost and risk of pushing price back and forth in a multi-billion-dollar market. **The math doesn't work.** An institution's real opponents are other institutions. Retail is too small to be worth targeting.
 
 ## Who actually trades against retail: market makers
 

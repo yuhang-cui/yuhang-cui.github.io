@@ -38,7 +38,9 @@ const base = import.meta.env.BASE_URL;
   const money = (v: number) => SYM + Math.round(v).toLocaleString("en-US");
   const short = (v: number) => (v >= 1e6 ? SYM + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + "M" : v >= 1e3 ? SYM + Math.round(v / 1e3) + "k" : SYM + Math.round(v));
   const pct = (v: number) => (v < 0 ? MINUS : "") + (Math.abs(v) * 100).toFixed(1) + "%";
-  const ymParts = (ym: number) => ({ y: Math.floor(ym / 12), m: (ym % 12) + 1 });
+  // mon 是月份的写法（英文 "Feb"，中文 "2 月"），英文的日期模板用它，写成 "Feb 2025" 而不是 "2/2025"
+  let MON: string[] = [];
+  const ymParts = (ym: number) => ({ y: Math.floor(ym / 12), m: (ym % 12) + 1, mon: MON[ym % 12] ?? "" });
 
   function niceStep(raw: number) {
     const p = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / p;
@@ -234,6 +236,7 @@ const base = import.meta.env.BASE_URL;
 
   for (const root of document.querySelectorAll<HTMLElement>(".gl")) {
     const t = JSON.parse(root.querySelector(".gl-t")!.textContent!) as Strings;
+    MON = t.months;
     load(root.dataset.src!).then(d => (root.dataset.gl === "price" ? mountPrice : mountDca)(root, d, t));
   }
 </script>
