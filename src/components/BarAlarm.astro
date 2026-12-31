@@ -349,17 +349,39 @@ const BASES = ["local", "Asia/Shanghai", "Europe/London", "America/New_York"];
         slots.delete(at);
       }
       const unschedule = () => [...slots.keys()].forEach(drop);
+      // 后台标签页里，Chrome 发现页面约 30 秒没出声，就把音频时钟放慢（实测只走原来的三成），排好的提醒会晚几分钟才响。
+      // 提醒开着时一直放一个小到听不见的声音，音频时钟就照常走。
+      let keep: OscillatorNode | null = null;
+      function keepClock() {
+        const on = running && !!ctx && ctx.state === "running";
+        if (on === !!keep) return;
+        if (on) {
+          const g = ctx!.createGain();
+          g.gain.value = 0.00001;
+          keep = ctx!.createOscillator();
+          keep.connect(g).connect(ctx!.destination);
+          keep.start();
+        } else {
+          try {
+            keep!.stop();
+          } catch {}
+          keep = null;
+        }
+      }
       // 把接下来要响的几次提醒都按音频时钟排好。
       // 后台标签页里浏览器可能一分钟才跑一次计时器，只排一声的话，1 分钟图的下一声会来不及排。
       const AHEAD = 3;
       function reschedule(due: Bar[]) {
+        keepClock();
         // 声音被浏览器挂起时音频时钟是停的，排了也不准：先撤掉，恢复后再排
         if (!running || !ctx || ctx.state !== "running") return unschedule();
         const now = Date.now();
         const want = new Map(due.slice(0, AHEAD).map(b => [b.alarm, b]));
         for (const at of [...slots.keys()]) {
           if (at <= now) {
-            if (at < now - 2000) slots.delete(at); // 已经响过；正在响的让它响完，不掐断
+            // 已经响过的只清记录；正在响的让它响完，不掐断。
+            // 过点 2 秒还没响的（电脑睡眠时音频时钟停了）撤掉，不让它晚响
+            if (at < now - 2000) slots.get(at)!.when > ctx.currentTime ? drop(at) : slots.delete(at);
           } else if (!want.has(at)) drop(at); // 被关掉或设置变了
         }
         for (const [at, b] of want) {
